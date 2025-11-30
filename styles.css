@@ -1,0 +1,256 @@
+/* ----------------------- */
+/*       VARIABLES         */
+/* ----------------------- */
+:root {
+    --color-primario: #ffce00;
+    --color-primario-oscuro: #d4af00;
+    --color-fondo: #1f5ee7b6;
+    --color-texto: #0c0c0c85;
+    --color-negro: #111;
+    --color-header: linear-gradient(45deg, #222222, #444);
+    --trans: 0.3s ease;
+}
+
+/* ----------------------- */
+/* CONFIGURACIÓN GENERAL   */
+/* ----------------------- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ----------------------- */
+/* HEADER                  */
+/* ----------------------- */
+header {
+    background: var(--color-header);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    animation: fadeDown 1s ease;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ----------------------- */
+/* NAVBAR                  */
+/* ----------------------- */
+nav {
+    background: #222;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--trans);
+}
+
+nav a:hover {
+    color: var(--color-primario);
+    transform: scale(1.1);
+}
+
+/* ----------------------- */
+/* HERO                    */
+/* ----------------------- */
+.hero {
+    width: 100%;
+    height: 400px;
+    background-image: url('https://via.placeholder.com/1400x450/333/fff');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 2.7rem;
+    font-weight: bold;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+    animation: zoomHero 8s ease-in-out infinite alternate;
+}
+
+@keyframes zoomHero {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+/* ----------------------- */
+/* TARJETAS / SERVICIOS    */
+/* ----------------------- */
+.contenido {
+    padding: 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: var(--trans);
+    animation: fadeUp 1s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* ----------------------- */
+/* SOBRE MÍ                */
+/* ----------------------- */
+#sobre {
+    background: #fff;
+    padding: 60px;
+    text-align: center;
+}
+
+#sobre h2 {
+    font-size: 2.4rem;
+}
+
+#sobre p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+/* ----------------------- */
+/* CONTACTO                */
+/* ----------------------- */
+#contacto {
+    background: #222;
+    color: white;
+    padding: 60px;
+    text-align: center;
+}
+
+#contacto input,
+#contacto textarea {
+    width: 70%;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    font-size: 1rem;
+}
+
+#contacto button {
+    background: var(--color-primario);
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--trans);
+}
+
+#contacto button:hover {
+    background: var(--color-primario-oscuro);
+    transform: scale(1.05);
+}
+
+/* ----------------------- */
+/* CARRUSEL                */
+/* ----------------------- */
+.carrusel {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.carrusel img {
+    width: 100%;
+    animation: slide 12s infinite;
+}
+
+@keyframes slide {
+    0% { transform: translateX(0); }
+    33% { transform: translateX(-100%); }
+    66% { transform: translateX(-200%); }
+    100% { transform: translateX(0); }
+}
+
+/* ----------------------- */
+/* BOTÓN WHATSAPP          */
+/* ----------------------- */
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #25D366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: var(--trans);
+}
+.segunda {
+    bottom: 90px; /* la sube un poco para que no se monten */
+    background: #128C7E;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1);
+}
+.social-icons {
+display: flex;
+  gap: 15px;          /* Espacio entre iconos */
+  justify-content: flex-end;   /* Los manda a la derecha */
+align-items: center;
+  width: 100%;        /* Se aseguran de ocupar todo el ancho */
+}
+
+.social-icons a img { width: 40px; height: 40px;
+}
+
+/* ----------------------- */
+/* FOOTER                 */
+/* ----------------------- */
+footer {
+    background: var(--color-azul);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* ----------------------- */
+/* RESPONSIVE              */
+/* ----------------------- */
+@media (max-width: 768px) {
+    .hero { font-size: 1.9rem; }
+    #contacto input, #contacto textarea { width: 90%; }
+}
